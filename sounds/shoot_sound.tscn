@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://sounds/scripts/shoot_sound.gd" type="Script" id=1]
+[ext_resource path="res://sounds/sound_files/420687__aris621__blade-runner-blaster-sound.wav" type="AudioStream" id=2]
+
+[node name="shoot_sound" type="AudioStreamPlayer2D"]
+stream = ExtResource( 2 )
+autoplay = true
+script = ExtResource( 1 )
+
+[connection signal="finished" from="." to="." method="_on_shoot_sound_finished"]

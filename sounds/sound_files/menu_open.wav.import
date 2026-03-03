@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/menu_open.wav-6eac63e52a5c727d693e1c39ccf8736e.sample"
+
+[deps]
+
+source_file="res://sounds/sound_files/menu_open.wav"
+dest_files=[ "res://.import/menu_open.wav-6eac63e52a5c727d693e1c39ccf8736e.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

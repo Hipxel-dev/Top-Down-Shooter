@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://sounds/sound_files/explosion(1).wav" type="AudioStream" id=1]
+[ext_resource path="res://sounds/scripts/explosion.gd" type="Script" id=2]
+
+[node name="explosion" type="AudioStreamPlayer2D"]
+stream = ExtResource( 1 )
+autoplay = true
+script = ExtResource( 2 )
+
+[connection signal="finished" from="." to="." method="_on_explosion_finished"]

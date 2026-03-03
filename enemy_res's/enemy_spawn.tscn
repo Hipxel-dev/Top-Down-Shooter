@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://enemy_res's/scripts/enemy_spawn.gd" type="Script" id=1]
+[ext_resource path="res://art/enemy_shoot.png" type="Texture" id=2]
+[ext_resource path="res://art/shadowed_sphere.png" type="Texture" id=3]
+[ext_resource path="res://art/mouse_cursor.png" type="Texture" id=4]
+[ext_resource path="res://art/hardlight.png" type="Texture" id=5]
+[ext_resource path="res://sounds/sound_files/hitHurt(1).wav" type="AudioStream" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 59.5, 12.5 )
+
+[sub_resource type="Curve" id=2]
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=3]
+colors = PoolColorArray( 1, 1, 1, 1, 0.256836, 0.256836, 0.256836, 1 )
+
+[node name="enemy_spawn" type="Area2D"]
+position = Vector2( 3, 3 )
+script = ExtResource( 1 )
+
+[node name="sprite" type="Sprite" parent="."]
+modulate = Color( 1, 0, 0, 1 )
+texture = ExtResource( 2 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( -1.5, -1.5 )
+shape = SubResource( 1 )
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = -1
+lifetime = 0.5
+local_coords = false
+texture = ExtResource( 3 )
+emission_shape = 1
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 50.0
+orbit_velocity = 1.0
+orbit_velocity_random = 1.0
+tangential_accel = 200.0
+tangential_accel_random = 1.0
+damping = 64.0
+scale_amount_curve = SubResource( 2 )
+color = Color( 1, 0, 0, 1 )
+color_ramp = SubResource( 3 )
+
+[node name="bullet_point" type="Node2D" parent="."]
+
+[node name="point1" type="Sprite" parent="bullet_point"]
+modulate = Color( 0.831373, 0.137255, 0.137255, 1 )
+position = Vector2( 34, 1 )
+texture = ExtResource( 4 )
+
+[node name="point2" type="Sprite" parent="bullet_point"]
+modulate = Color( 0.831373, 0.137255, 0.137255, 1 )
+position = Vector2( -31, 0 )
+texture = ExtResource( 4 )
+
+[node name="Light" type="Sprite" parent="."]
+visible = false
+scale = Vector2( 5, 5 )
+texture = ExtResource( 5 )
+
+[node name="hurt_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 6 )
+pitch_scale = 0.1
+
+[connection signal="area_entered" from="." to="." method="_on_enemy_shoot_area_entered"]

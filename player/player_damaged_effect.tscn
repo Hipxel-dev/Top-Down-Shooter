@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://art/mouse_cursor.png" type="Texture" id=1]
+[ext_resource path="res://misc/scripts/general_purpose_particle.gd" type="Script" id=2]
+
+[sub_resource type="Curve" id=1]
+max_value = 3.0
+_data = [ Vector2( 0.0930851, 3 ), 0.0, 0.0, 0, 0, Vector2( 0.220745, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), -2.79366, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=2]
+colors = PoolColorArray( 1, 1, 1, 1, 0.473145, 0.473145, 0.473145, 1 )
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+emitting = false
+amount = 3
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource( 1 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 100.0
+damping = 100.0
+damping_random = 1.0
+scale_amount_curve = SubResource( 1 )
+color = Color( 0, 1, 1, 1 )
+color_ramp = SubResource( 2 )
+script = ExtResource( 2 )

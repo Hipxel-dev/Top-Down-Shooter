@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://main_menu/scripts/light_ray.gd" type="Script" id=1]
+
+[sub_resource type="CanvasItemMaterial" id=3]
+blend_mode = 1
+
+[sub_resource type="Gradient" id=1]
+interpolation_mode = 2
+colors = PoolColorArray( 1, 1, 1, 0.498039, 1, 1, 1, 0 )
+
+[sub_resource type="GradientTexture" id=2]
+gradient = SubResource( 1 )
+width = 150
+
+[node name="light_ray" type="Sprite"]
+light_mask = 0
+material = SubResource( 3 )
+position = Vector2( -10, -100 )
+rotation = 1.91986
+scale = Vector2( 4, 20 )
+z_index = -1
+texture = SubResource( 2 )
+script = ExtResource( 1 )

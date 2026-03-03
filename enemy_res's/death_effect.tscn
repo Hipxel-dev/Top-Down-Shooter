@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://art/shadowed_sphere.png" type="Texture" id=1]
+[ext_resource path="res://art/mouse_cursor.png" type="Texture" id=2]
+[ext_resource path="res://misc/scripts/death_effect.gd" type="Script" id=3]
+
+[sub_resource type="Curve" id=1]
+max_value = 5.0
+_data = [ Vector2( 0, 3.28226 ), 0.0, 0.0, 0, 0, Vector2( 0.103723, 1.13226 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), -1.76941, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=3]
+colors = PoolColorArray( 1, 0.148438, 0.148438, 1, 0.40625, 0, 0, 1 )
+
+[sub_resource type="Curve" id=2]
+max_value = 3.0
+_data = [ Vector2( 0.0398936, 3 ), 0.0, 0.0, 0, 0, Vector2( 0.125, 1.04194 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=4]
+colors = PoolColorArray( 1, 0, 0, 1, 0.342773, 0, 0, 1 )
+
+[node name="death_effect" type="CPUParticles2D"]
+emitting = false
+amount = 32
+lifetime = 0.6
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+lifetime_randomness = 1.0
+local_coords = false
+texture = ExtResource( 1 )
+emission_shape = 1
+emission_sphere_radius = 32.0
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 400.0
+orbit_velocity_random = 1.0
+tangential_accel_random = 1.0
+damping = 1000.0
+damping_random = 1.0
+scale_amount = 2.5
+scale_amount_curve = SubResource( 1 )
+color_ramp = SubResource( 3 )
+script = ExtResource( 3 )
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 1.0
+local_coords = false
+texture = ExtResource( 2 )
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 500.0
+orbit_velocity_random = 1.0
+radial_accel = 100.0
+tangential_accel_random = 1.0
+damping = 1000.0
+scale_amount = 0.5
+scale_amount_random = 1.0
+scale_amount_curve = SubResource( 2 )
+color_ramp = SubResource( 4 )
+
+[node name="Sprite" type="Sprite" parent="CPUParticles2D"]
+position = Vector2( 17, 14 )
+scale = Vector2( 8, 8 )
+z_index = 5
+texture = ExtResource( 1 )

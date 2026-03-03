@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://sounds/scripts/collect_sound.gd" type="Script" id=1]
+[ext_resource path="res://sounds/sound_files/menu_cycle.wav" type="AudioStream" id=2]
+
+[node name="collect_sound" type="AudioStreamPlayer2D"]
+stream = ExtResource( 2 )
+autoplay = true
+max_distance = 9999.0
+attenuation = 3.50555e-05
+script = ExtResource( 1 )
+
+[connection signal="finished" from="." to="." method="_on_collect_sound_finished"]

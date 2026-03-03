@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://art/mouse_cursor.png" type="Texture" id=1]
+[ext_resource path="res://player/scripts/combo_up_effect.gd" type="Script" id=2]
+[ext_resource path="res://art/light.png" type="Texture" id=3]
+
+[sub_resource type="CanvasItemMaterial" id=2]
+blend_mode = 1
+
+[sub_resource type="Curve" id=1]
+max_value = 3.0
+_data = [ Vector2( 0, 3 ), 0.0, 0.0, 0, 0, Vector2( 0.0432692, 1.56132 ), -1.6483, -1.6483, 0, 0, Vector2( 0.908654, 0.0141509 ), -1.69408, 0.0, 0, 0 ]
+
+[node name="combo_up_effect" type="Sprite"]
+self_modulate = Color( 2, 2, 2, 1 )
+material = SubResource( 2 )
+scale = Vector2( 2, 2 )
+z_index = -3
+texture = ExtResource( 3 )
+script = ExtResource( 2 )
+
+[node name="particles" type="CPUParticles2D" parent="."]
+z_index = -3
+emitting = false
+amount = 2
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+texture = ExtResource( 1 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 400.0
+initial_velocity_random = 1.0
+orbit_velocity = 1.0
+orbit_velocity_random = 1.0
+linear_accel = -100.0
+radial_accel = -1000.0
+radial_accel_random = 1.0
+tangential_accel = 1000.0
+damping = 500.0
+scale_amount_curve = SubResource( 1 )

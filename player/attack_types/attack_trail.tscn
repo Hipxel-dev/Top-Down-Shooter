@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://player/attack_types/attack_trail.gd" type="Script" id=1]
+
+[sub_resource type="Curve" id=1]
+_data = [ Vector2( 0, 0 ), 0.0, 3.78001, 0, 0, Vector2( 1, 1 ), 0.31195, 0.0, 0, 0 ]
+
+[node name="attack_trail" type="Line2D"]
+width_curve = SubResource( 1 )
+default_color = Color( 0.4, 0.886275, 1, 1 )
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource( 1 )

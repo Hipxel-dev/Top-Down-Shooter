@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://art/Circle.png" type="Texture" id=1]
+[ext_resource path="res://player/effects/Level_up_effect.gd" type="Script" id=3]
+
+[sub_resource type="Curve" id=1]
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), -3.29972, 0.0, 0, 0 ]
+
+[sub_resource type="Curve" id=2]
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), -3.42006, 0.0, 0, 0 ]
+
+[sub_resource type="CanvasItemMaterial" id=3]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id=4]
+blend_mode = 1
+
+[node name="Level_up_effect" type="CPUParticles2D"]
+emitting = false
+amount = 192
+lifetime = 20.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+lifetime_randomness = 0.46
+local_coords = false
+texture = ExtResource( 1 )
+emission_shape = 2
+emission_rect_extents = Vector2( 500, 500 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 200.0
+initial_velocity_random = 1.0
+radial_accel = -500.0
+radial_accel_random = 1.0
+tangential_accel = -100.0
+damping = 100.0
+damping_random = 1.0
+scale_amount_random = 1.0
+scale_amount_curve = SubResource( 1 )
+color = Color( 0.454902, 0, 1, 1 )
+script = ExtResource( 3 )
+
+[node name="Level_up_circles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 384
+lifetime = 20.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+lifetime_randomness = 0.51
+local_coords = false
+texture = ExtResource( 1 )
+emission_shape = 2
+emission_rect_extents = Vector2( 500, 500 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 200.0
+initial_velocity_random = 1.0
+radial_accel = -500.0
+radial_accel_random = 1.0
+tangential_accel = 100.0
+damping = 100.0
+damping_random = 1.0
+scale_amount_random = 1.0
+scale_amount_curve = SubResource( 2 )
+color = Color( 0.811765, 0, 1, 1 )
+
+[node name="Node2D" type="Node2D" parent="."]
+material = SubResource( 3 )
+z_index = -2
+
+[node name="ColorRect" type="ColorRect" parent="Node2D"]
+material = SubResource( 4 )
+margin_left = -4096.0
+margin_top = -4096.0
+margin_right = 4096.0
+margin_bottom = 4096.0
+color = Color( 0.968627, 0, 1, 1 )

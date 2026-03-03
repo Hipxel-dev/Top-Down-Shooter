@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://art/mouse_cursor.png" type="Texture" id=1]
+[ext_resource path="res://art/hit.png" type="Texture" id=2]
+[ext_resource path="res://player/scripts/player_damaged_effect.gd" type="Script" id=3]
+
+[sub_resource type="Curve" id=1]
+max_value = 3.0
+_data = [ Vector2( 0, 3 ), 0.0, 0.0, 0, 0, Vector2( 0.018617, 1.22903 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), -2.48546, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=2]
+colors = PoolColorArray( 1, 1, 1, 1, 0, 0, 0, 1 )
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+emitting = false
+amount = 32
+lifetime = 2.5
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+local_coords = false
+texture = ExtResource( 1 )
+emission_shape = 1
+emission_sphere_radius = 32.0
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 300.0
+damping = 300.0
+scale_amount = 2.0
+scale_amount_curve = SubResource( 1 )
+color = Color( 0, 1, 1, 1 )
+color_ramp = SubResource( 2 )
+script = ExtResource( 3 )
+
+[node name="player_damaged_effect" type="Sprite" parent="."]
+modulate = Color( 0, 1, 1, 1 )
+light_mask = 0
+scale = Vector2( 1, 50 )
+texture = ExtResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="player_damaged_effect"]
+
+[node name="player_damaged_effect2" type="Sprite" parent="."]
+modulate = Color( 0, 1, 1, 1 )
+light_mask = 0
+rotation = 1.5708
+scale = Vector2( 1, 50 )
+texture = ExtResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="player_damaged_effect2"]

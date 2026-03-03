@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://misc/scripts/death_subtle.gd" type="Script" id=1]
+[ext_resource path="res://art/death_effect.png" type="Texture" id=2]
+
+[node name="Sprite" type="Sprite"]
+texture = ExtResource( 2 )
+offset = Vector2( 3.362, 5.656 )
+script = ExtResource( 1 )
